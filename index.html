@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canım Annem İçin Özel...</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #166534 100%);
+            height: 100vh;
+            overflow: hidden;
+            color: #f0fdf4;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* Arka Plan Hareketli Gradient */
+        .bg-animate {
+            background: linear-gradient(-45deg, #dcfce7, #4ade80, #166534, #064e3b);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .leaf {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.6;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-animate flex items-center justify-center relative">
+
+    <!-- Yaprak Animasyon Konteynırı -->
+    <div id="leaf-container" class="fixed inset-0 overflow-hidden"></div>
+
+    <!-- Ana İçerik Kartı -->
+    <main id="main-card" class="glass p-10 md:p-20 rounded-3xl text-center max-w-3xl mx-4 opacity-0 scale-90 translate-y-10">
+        <h2 class="text-sm uppercase tracking-widest mb-4 text-green-200">Dünyanın En Değerli Varlığına</h2>
+        
+        <h1 class="serif text-5xl md:text-7xl mb-6 font-bold leading-tight">
+            Anneler Günün <br> <span class="text-green-300">Kutlu Olsun</span>
+        </h1>
+        
+        <div class="h-1 w-24 bg-green-300 mx-auto mb-8 rounded-full"></div>
+        
+        <p class="text-lg md:text-xl italic font-light leading-relaxed mb-10">
+            "Senin sevgin, hayat boyu büyüdüğüm en güzel bahçe. <br> 
+            İyi ki benim annemsin, iyi ki varsın."
+        </p>
+
+        <button onclick="surprizYap()" class="bg-green-100 text-green-900 px-8 py-4 rounded-full font-bold hover:bg-white transition-all transform hover:scale-105 active:scale-95 shadow-xl">
+            Seni Çok Seviyorum ✨
+        </button>
+    </main>
+
+    <script>
+        // Giriş Animasyonu
+        window.addEventListener('load', () => {
+            gsap.to("#main-card", {
+                duration: 2,
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                ease: "expo.out"
+            });
+            createLeaves();
+        });
+
+        // Havada Süzülen Yapraklar
+        function createLeaves() {
+            const container = document.getElementById('leaf-container');
+            for (let i = 0; i < 20; i++) {
+                const leaf = document.createElement('div');
+                leaf.className = 'leaf';
+                leaf.innerHTML = '🍃';
+                leaf.style.left = Math.random() * 100 + 'vw';
+                leaf.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                container.appendChild(leaf);
+
+                gsap.to(leaf, {
+                    y: '100vh',
+                    x: '+=100',
+                    rotation: 360,
+                    duration: Math.random() * 5 + 5,
+                    repeat: -1,
+                    delay: Math.random() * 5,
+                    ease: "none"
+                });
+            }
+        }
+
+        // Buton Etkileşimi
+        function surprizYap() {
+            gsap.to("body", { backgroundColor: "#064e3b", duration: 1 });
+            gsap.fromTo(".leaf", 
+                { scale: 1 }, 
+                { scale: 3, opacity: 0, duration: 1, stagger: 0.05 }
+            );
+            alert(" ❤️ Kalbimdeki yerin her zaman bambaşka. Seni çok seviyorum!");
+        }
+    </script>
+</body>
+</html>
